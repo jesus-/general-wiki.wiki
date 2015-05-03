@@ -1,4 +1,4 @@
-##Certification Developers
+#Certification Developers
 
 MongoDB is schemaless (different documents supports different schemas) and document oriented. But it doesn't supports Joins.
 
@@ -28,7 +28,7 @@ Write data from files to DB created by ```mongodump```:
  * ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
  * ```help ```
 
-#CRUD
+##CRUD
 
 Normal | Mongo
 ------ | -----
@@ -37,12 +37,36 @@ read   | find
 update | update
 delete | remove
 
-* ```db.users.findOne({username:'dwight'}, {email: true, _id: false})``` By default the _id is included, so if you want if you don't want to get it, need to explicitly make it false.
+###Query operators
+
+* ```db.users.findOne({username:'dwight'}, {email: true, _id: false})``` By default the _id is included, so if you don't want to get it returned, need to explicitly make it false.
 * ```db.scores.find({ score : { $gte : 50 , $lte : 60 } } );``` as well there is the query operators as ```$gt and $lt ```, not including. We can use it as well with strings. (using UTF-8).
 * ```db.users.find({name: {$regex: "q"},email:{$exists: true, $type:2},})```. mongo supports regex, in this case we will look for all the names that contains q, other examples would be ```$regex:"^A"``` start with A, ```A$``` finish with A etc. If you only want to select documents where a field exists, you can use ```$exists```. And you can query by type as well using ```$type```, the type accept a number defined in the [bson specification](http://bsonspec.org/spec.html), in this case 2 is string.
-* ```db.scores.find({$or: [{score: {$lt: 50}},{score: {$gt: 90}}]})``` The $or query parameter accepts an array of querys.
+* ```db.scores.find({$or: [{score: {$lt: 50}},{score: {$gt: 90}}]})``` The $or query parameter accepts an array of queries.
 * as $or we can use $and, accepts an array. Usually you won't need it. (and is by default).
 * ```db.scores.find( { score : { $gt : 50 }, score : { $lt : 60 } } );``` this WON'T return the scores between 50 and 60, WILL return the scores minor than 60. The reason why is, javascript generates and object with ```{score : {$gt : 50}}``` and then, in the same object add ```{score : { $lt : 60 } }}```, so the last one will override the first one.
 * If you execute this query ```db.products.find( { tags : "shiny" } );```, you can return two kind of documents:
  * ```{ _id : 42 , name : "Whizzy Wiz-o-matic", tags : [ "awesome", "shiny" , "green" ] }``` -> look inside arrays as well!!
  * ```{ _id : 1040 , name : "Snappy Snap-o-lux", tags : "shiny" }```
+* This query ```db.users.find( { friends : { $all : [ "Joe" , "Bob" ] }, favorites : { $in : [ "running" , "pickles" ] } } )``` look for the documents where friends countains both "joe" and "Bob", and favorites contains either "running" or "pickles". For example ```{ name : "Cliff" , friends : [ "Pete" , "Joe" , "Tom" , "Bob" ] , favorites : [ "pickles", "cycling" ] }```
+*  When you query by ":", if there is not a query operator in the right ("$"), will compare byte by byte the value, so for example if you try to query like ```db.users.find({email: {work:"work_email", home: "home email:}})```, only will work if the document you are querying has the same order. For example if we have the document: ```{ "_id" : ObjectId("5545b07c1a5894316501f3ec"), "a" : { "a" : "a", "b" : "b", "c" : "c" } }``` no one of this queries will return it:
+ * ```db.hola.find({a:{b:"b",c:"c"}})```
+ * ```db.hola.find({a:{b:"b",c:"c"}})```
+ * ```db.hola.find({a:{c:"c"}})```
+we will need to do them with dot notation:
+ * ```db.hola.find({"a.c":"c","a.b":"b"})```
+
+###Cursors
+
+In the shell you can get a cursor running ```cur = db.collection_name.find();null;```, with the null at the end you are making then not to send the documents of the query. So you can start dealing with the cursor for the beginning.
+Before retrieve the Cursor we can specify different options, (with the null, we don't execute it), they will be execute int he server.
+* ```cur.limit(2); null;``` This means that the cursor will have a limit of 2 (when it returns 2 elements is finished).
+* ```cur.sort({name: -1}); null;```. Sort the cursor in a specific way.
+* ```cur.skip(3);null;```. Skip the first values. 
+
+What you can do with the cursor:
+* ```cur.hasNext()```
+* ```cur.next()``` actually execute the cursor.
+
+
+
