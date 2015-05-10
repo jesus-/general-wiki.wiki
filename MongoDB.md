@@ -15,7 +15,7 @@ Write data from files to DB created by ```mongodump```:
 ```mongorestore dump``` --> Write from a mongodump (in the directory you are, should be a dump folder, inside there will be different folders (the collections), and inside each folder a bson and json with info of the indexes.
 ```mongorestore --collection people --db accounts dump/accounts/people.bson``` restore one collection, specifying all the information. 
 
-#Mongo Shell
+##Mongo Shell
 * Allows JS commands. But instead of ```console.log``` use ```print```
 * For start a mongodb sever, with the values by default use ```mongod```.
 * Enter in the interactive shell with ```mongo```.
@@ -23,10 +23,7 @@ Write data from files to DB created by ```mongodump```:
  * ```show dbs```
  * ```use name_db``` -> Use that DB, if it doesn't exist it creates one.
  * ```show collections```
- * ```db.name_collection.find()```-> Return all the elements of the collections, if it doesn't exist return empty. By default returns around 20 elements (if there is more), you will have to write ```it``` to get more, so mongo creates a cursor with a connection with the server. The connection will be close in ~10 min.
- * ```db.name_collection.find().pretty()``` -> pretify
- * ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
- * ```help ```
+ * We can use the CRUD commands (find, insert, update, count...).
 
 ##CRUD
 
@@ -36,6 +33,16 @@ create | insert
 read   | find
 update | update
 delete | remove
+
+###Basic operations
+
+* ```db.name_collection.find()```-> Return all the elements of the collections, if it doesn't exist return empty. By default returns around 20 elements (if there is more), you will have to write ```it``` to get more, so mongo creates a cursor with a connection with the server. The connection will be close in ~10 min.
+ * ```db.name_collection.find().pretty()``` -> pretify
+ * ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
+ * ```help ```
+ * ```db.name_collection.count({...options})``` -> Count elements.
+ * ```db.name_collection.update({option_to_find}, { object to replace})``` --> look for the object/s defined in the first operand, and replace it by the object of the second (all but the _id), ** the second object replace!!, if the object to replace has more fields, they are gone!**, by default only update 1, if you want them to update multiple you have to include the option {multi:true};
+  * If we want to use the update to actually update a field (instead of replace), we can use ```db.collection.update({options_find},{$set:{field:value}})``` (to set a field, if it doesn't exist is created) as well ```db.collection.update({options_find},{$inc:{field:value to inc}})``` (to increment a field by a quantity, if not exist create with that quantity) or ```db.collection.update({options_find},{$unset:{field:1}})``` delete the field (no matter what is the value 1, 0, '', always delete it).
 
 ###Query operators
 
@@ -67,6 +74,5 @@ Before retrieve the Cursor we can specify different options, (with the null, we 
 What you can do with the cursor:
 * ```cur.hasNext()```
 * ```cur.next()``` actually execute the cursor.
-
 
 
