@@ -41,7 +41,7 @@ delete | remove
 * ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
 * ```help ```
 * ```db.name_collection.count({...options})``` -> Count elements.
-* ```db.name_collection.update({option_to_find}, { object to replace})``` --> look for the object/s defined in the first operand, and replace it by the object of the second (all but the _id), ** the second object replace!!, if the object to replace has more fields, they are gone!**, by default only update 1, if you want them to update multiple you have to include the option {multi:true};
+* ```db.name_collection.update({option_to_find}, { object to replace})``` --> look for the object/s defined in the first operand, and replace it by the object of the second (all but the _id), ** the second object replace!!, if the object to replace has more fields, they are gone!**, by default only update 1, if you want them to update multiple you have to include the option {multi:true}, if we want to insert if the document doesn't exist we can add {upsert:true} (it it will add an element with _id, the $set, and even the condition objects, if the condition is for example {hola:{$gt: 50}}, it won't add it cause it doesn't now the specific value.
 * If we want to use the update to actually update a field (instead of replace), we can use:
  * ```db.collection.update({options_find},{$set:{field:value}})``` (to set a field, if it doesn't exist is created) 
  * ```db.collection.update({options_find},{$inc:{field:value to inc}})``` (to increment a field by a quantity, if not exist create with that quantity)
@@ -53,7 +53,9 @@ delete | remove
  *``` db.friends.update( { _id : "Mike" }, { $pushAll: { interests : [ "skydiving" , "skiing" ] } } );``` --> add the elements (no matter if exist or not).
  * ```db.friends.update( { _id : "Mike" }, { $pull : { interests : "skydiving" } } );``` --> pull the element "skydivint" from the array (delete it if exist).
  * ```db.friends.update( { _id : "Mike" }, { $pull : { interests : ["skydiving","another"] } } );``` --> pull the elements from the array if exists.
-
+* For delete we have two options:
+ * If we want to delete objects by conditions or all of them one by one: ```db.collection.remove({})```, if we don't specify anything inside the object {}, then deletes all one by one.
+ * If we want to delete all:  ```db.collection.drop()``` doesn't take arguments, removes the collection and the index associate with that DB, is much faster.
 ###Query operators
 
 * ```db.users.findOne({username:'dwight'}, {email: true, _id: false})``` By default the _id is included, so if you don't want to get it returned, need to explicitly make it false.
