@@ -37,12 +37,22 @@ delete | remove
 ###Basic operations
 
 * ```db.name_collection.find()```-> Return all the elements of the collections, if it doesn't exist return empty. By default returns around 20 elements (if there is more), you will have to write ```it``` to get more, so mongo creates a cursor with a connection with the server. The connection will be close in ~10 min.
- * ```db.name_collection.find().pretty()``` -> pretify
- * ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
- * ```help ```
- * ```db.name_collection.count({...options})``` -> Count elements.
- * ```db.name_collection.update({option_to_find}, { object to replace})``` --> look for the object/s defined in the first operand, and replace it by the object of the second (all but the _id), ** the second object replace!!, if the object to replace has more fields, they are gone!**, by default only update 1, if you want them to update multiple you have to include the option {multi:true};
-  * If we want to use the update to actually update a field (instead of replace), we can use ```db.collection.update({options_find},{$set:{field:value}})``` (to set a field, if it doesn't exist is created) as well ```db.collection.update({options_find},{$inc:{field:value to inc}})``` (to increment a field by a quantity, if not exist create with that quantity) or ```db.collection.update({options_find},{$unset:{field:1}})``` delete the field (no matter what is the value 1, 0, '', always delete it).
+* ```db.name_collection.find().pretty()``` -> pretify
+* ```db.name_collection.insert({ valid json document})``` --> If collection doesn't exist, create it.
+* ```help ```
+* ```db.name_collection.count({...options})``` -> Count elements.
+* ```db.name_collection.update({option_to_find}, { object to replace})``` --> look for the object/s defined in the first operand, and replace it by the object of the second (all but the _id), ** the second object replace!!, if the object to replace has more fields, they are gone!**, by default only update 1, if you want them to update multiple you have to include the option {multi:true};
+* If we want to use the update to actually update a field (instead of replace), we can use:
+ * ```db.collection.update({options_find},{$set:{field:value}})``` (to set a field, if it doesn't exist is created) 
+ * ```db.collection.update({options_find},{$inc:{field:value to inc}})``` (to increment a field by a quantity, if not exist create with that quantity)
+ * ```db.collection.update({options_find},{$unset:{field:1}})``` delete the field (no matter what is the value 1, 0, '', always delete it).
+* If we want to make operations on arrays we can use:
+ * ```db.friends.update( { _id : "Mike" }, { $push : { interests : "skydiving" } } );``` --> add a element.
+ * ```db.friends.update( { _id : "Mike" }, { $pop : { interests : 1 } } );``` --> pop an element, if is 1 pop, if is -1 shift.
+ * ```db.friends.update( { _id : "Mike" }, { $addToSet : { interests : "skydiving" } } );``` --> add one element to the array **if it doesnt exist**.
+ *``` db.friends.update( { _id : "Mike" }, { $pushAll: { interests : [ "skydiving" , "skiing" ] } } );``` --> add the elements (no matter if exist or not).
+ * ```db.friends.update( { _id : "Mike" }, { $pull : { interests : "skydiving" } } );``` --> pull the element "skydivint" from the array (delete it if exist).
+ * ```db.friends.update( { _id : "Mike" }, { $pull : { interests : ["skydiving","another"] } } );``` --> pull the elements from the array if exists.
 
 ###Query operators
 
