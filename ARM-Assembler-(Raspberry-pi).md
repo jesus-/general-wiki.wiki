@@ -32,3 +32,4 @@ Each one can hold 32 bits (4 bytes)
 - ```p &myvar1``` print the address
 - ```p $r0 = 2``` modify one register
 - ```stepi``` run one step
+- ```continue``` run to the end
