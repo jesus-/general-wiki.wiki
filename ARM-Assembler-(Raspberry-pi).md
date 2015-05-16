@@ -33,3 +33,12 @@ Each one can hold 32 bits (4 bytes)
 - ```p $r0 = 2``` modify one register
 - ```stepi``` run one step
 - ```continue``` run to the end
+
+
+
+##flags
+
+- N (Negative) -> result negative
+- Z (Zero) -> Zero.
+- C (Carry) -> Addition that overflow 32 bits or a subtraction a - b where a > b. 
+- V (oVerflow) -> Value can't be represented in 32 bits
