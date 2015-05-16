@@ -17,6 +17,10 @@ Each one can hold 32 bits (4 bytes)
  ./first ; echo $?
 ```
 
+For checking out the assembly code of *.c file:
+
+```gcc -S helloworld.c``` -> it will create a helloworld.s with the assembly
+
 ##Sections
 
 - .data
