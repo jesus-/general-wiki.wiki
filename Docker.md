@@ -40,9 +40,9 @@ Run an image:
 
 ```docker run -d --name nginx -p 80:80 -v ~/test/tutum-docker-nginx/sites-enabled/:/etc/nginx/sites-enabled/ -v ~/test/tutum-docker-nginx/app/:/app/ jesus/nginx_test```
 
---name name for easy handleling
--v is the volumes to mount (host:guest)
--p is the ports to match (host:guest)
+- --name name for easy handleling
+- -v volumes to mount (host:guest)
+- -p  ports to match (host:guest)
 
 Stop a process:
 
