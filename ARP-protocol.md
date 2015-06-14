@@ -35,7 +35,7 @@ If we want to check all the ARP traffic a machine send/receives we can with:
 
 ###Gratuitous arp
 
-If you change the IP of one mac, you can notify the machine with a gratuitous arp, this will send an ARP reply to all the machines:
+If you change the IP of one MAC, you can notify the machine with a gratuitous arp, this will send an ARP reply to all the machines:
 ```ARP, Reply 192.168.1.42 is-at b8:27:eb:17:xx:xx, length 46```
 
 ~~We can do that executing:
