@@ -22,7 +22,7 @@ my.router (192.168.1.1) at 30:85:a9:89:56:a4 on en0 ifscope [ethernet]
 ```
 In this case the ```192.168.1.42``` correspond with the raspberry
 
-Delete elements: ```arp -d 192.168.1.1```
+Delete one element: ```arp -d 192.168.1.1```
 
 Delete all elements ```arp -d -a```
 
